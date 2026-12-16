@@ -19,7 +19,8 @@ public class CubeMovement : MonoBehaviour
 
     [Header("Motion")]
     public float cellMoveDuration = 0.3f;
-    public float cellSize = 1f;
+    public float horizontalCellSize = 0.6f;
+    public float verticalCellSize = 0.1333f;
 
     public BoardCell CurrentCell { get; private set; }
     public bool IsMoving { get; private set; }
@@ -62,7 +63,13 @@ public class CubeMovement : MonoBehaviour
         ).normalized;
 
         Vector3 startPosition = transform.position;
-        Vector3 pivot = startPosition + moveDirection * (cellSize / 2f);
+
+       float currentCellSize = direction.x != 0
+    ? horizontalCellSize
+    : verticalCellSize;
+
+        Vector3 pivot = startPosition +
+    moveDirection * (currentCellSize / 2f);
 
         Vector3 axis = Vector3.Cross(
             moveDirection,
