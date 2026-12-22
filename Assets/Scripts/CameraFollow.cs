@@ -35,8 +35,9 @@ public class CameraFollow : MonoBehaviour
     {
         if (target == null) return;
 
-        bool playing = GameManager.Instance == null ||
-                       GameManager.Instance.CurrentState == GameState.Playing;
+        bool playing = (GameManager.Instance == null ||
+                GameManager.Instance.CurrentState == GameState.Playing)
+               && !GameManager.InputBlocked;
         LockCursor(playing);
 
         if (playing)

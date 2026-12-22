@@ -13,16 +13,28 @@ public class GameManager : MonoBehaviour
     public GameObject winPanel;
     public GameObject losePanel;
 
+    [Header("Keys")]
+    public int totalKeys = 3;
+    [Tooltip("Tick in the FIRST scene only. It resets the keys when a new game starts.")]
+    public bool isFirstScene = true;
+
     [Header("Testing")]
-    public bool autoStartForTesting = true;
+    public bool autoStartForTesting = true;   // tick this in scenes that have no main menu
 
     public GameState CurrentState { get; private set; } = GameState.Menu;
-    public bool HasKey { get; private set; }
+
+    private static int keys;                  // kept when a new scene loads
+    public int KeysCollected => keys;
+    public bool HasKey => keys > 0;
+    public bool HasAllKeys => keys >= totalKeys;
+
+    public static bool InputBlocked;
 
     void Awake()
     {
         Instance = this;
         Time.timeScale = 1f;
+        InputBlocked = false;
     }
 
     void Start()
@@ -33,15 +45,16 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        HasKey = false;
+        if (isFirstScene) keys = 0;
         SetState(GameState.Playing);
         if (timer != null) timer.StartTimer();
     }
 
     public void GiveKey()
     {
-        HasKey = true;
-        Debug.Log("Player got the key!");
+        if (keys >= totalKeys) return;
+        keys++;
+        Debug.Log("Keys: " + keys + " / " + totalKeys);
     }
 
     public void WinGame()

@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.InputBlocked) return;
         if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameState.Playing)
             return;
 
