@@ -1,3 +1,5 @@
+
+using System.Collections;
 using UnityEngine;
 
 public class RPSBoardInput : MonoBehaviour
@@ -5,30 +7,60 @@ public class RPSBoardInput : MonoBehaviour
     [Header("References")]
     public RPSBoardManager boardManager;
 
-    [Header("Board Mode")]
-    public bool boardModeActive;
+    private bool isExecuting = false;
 
-    void Update()
+    public void ExecuteSequence(string movements)
     {
-        if (!boardModeActive || boardManager == null) return;
+        if (isExecuting || boardManager == null)
+            return;
 
-        if (Input.GetKeyDown(KeyCode.W))
-            boardManager.MoveCube(new Vector2Int(0, 1));
-        else if (Input.GetKeyDown(KeyCode.A))
-            boardManager.MoveCube(new Vector2Int(-1, 0));
-        else if (Input.GetKeyDown(KeyCode.S))
-            boardManager.MoveCube(new Vector2Int(0, -1));
-        else if (Input.GetKeyDown(KeyCode.D))
-            boardManager.MoveCube(new Vector2Int(1, 0));
+        StartCoroutine(ExecuteMovements(movements));
     }
 
-    public void EnterBoardMode()
+    private IEnumerator ExecuteMovements(string movements)
     {
-        boardModeActive = true;
-    }
+        isExecuting = true;
 
-    public void ExitBoardMode()
-    {
-        boardModeActive = false;
+        foreach (char direction in movements)
+        {
+            Vector2Int movement = Vector2Int.zero;
+
+            switch (direction)
+            {
+                case 'W':
+                    movement = new Vector2Int(0, 1);
+                    break;
+
+                case 'S':
+                    movement = new Vector2Int(0, -1);
+                    break;
+
+                case 'A':
+                    movement = new Vector2Int(-1, 0);
+                    break;
+
+                case 'D':
+                    movement = new Vector2Int(1, 0);
+                    break;
+
+                default:
+                    continue;
+            }
+
+            bool started = boardManager.MoveCube(movement);
+
+            if (!started)
+                break;
+
+            while (boardManager.symbolCube != null &&
+                   boardManager.symbolCube.IsMoving)
+            {
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        isExecuting = false;
     }
 }
