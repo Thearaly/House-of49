@@ -1,13 +1,12 @@
 using UnityEngine;
 
-// Attach to: Main Camera
 public class CameraFollow : MonoBehaviour
 {
     [Header("Target")]
-    public Transform target;                         // drag Player here
-    public Vector3 targetOffset = new Vector3(0, 1.5f, 0); // look at the head, not the feet
+    public Transform target;
+    public Vector3 targetOffset = new Vector3(0, 1.5f, 0);
 
-    [Header("Distance")]
+    [Header("Camera Distance")]
     public float distance = 5f;
     public float minDistance = 2f;
     public float maxDistance = 8f;
@@ -17,17 +16,27 @@ public class CameraFollow : MonoBehaviour
     public float minPitch = -20f;
     public float maxPitch = 60f;
 
-    [Header("Smoothing / Collision")]
-    public float followSmoothing = 12f;
-    public LayerMask obstacleMask = ~0;              // walls the camera should not go through
+    [Header("Smooth Movement (higher = faster)")]
+    public float followSmoothing = 15f;
+    public float rotationSmoothing = 20f;
+    public float zoomSmoothing = 8f;
+
+    [Header("Camera Collision")]
+    public LayerMask obstacleMask = ~0;
     public float collisionRadius = 0.3f;
 
-    private float yaw;
-    private float pitch = 20f;
+    private float yaw, pitch = 20f;
+    private float smoothYaw, smoothPitch;
+    private float currentDistance;
+    private Vector3 smoothFocus;
+    private readonly RaycastHit[] hits = new RaycastHit[16];
 
     void Start()
     {
-        yaw = transform.eulerAngles.y;
+        yaw = smoothYaw = transform.eulerAngles.y;
+        smoothPitch = pitch;
+        currentDistance = distance;
+        if (target != null) smoothFocus = target.position + targetOffset;
         LockCursor(true);
     }
 
@@ -35,9 +44,11 @@ public class CameraFollow : MonoBehaviour
     {
         if (target == null) return;
 
-        bool playing = (GameManager.Instance == null ||
-                GameManager.Instance.CurrentState == GameState.Playing)
-               && !GameManager.InputBlocked;
+        bool playing =
+            (GameManager.Instance == null ||
+             GameManager.Instance.CurrentState == GameState.Playing)
+            && !GameManager.InputBlocked;
+
         LockCursor(playing);
 
         if (playing)
@@ -50,21 +61,48 @@ public class CameraFollow : MonoBehaviour
             distance = Mathf.Clamp(distance, minDistance, maxDistance);
         }
 
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-        Vector3 focus = target.position + targetOffset;
+        // Smooth the angles and the look point, not the final position
+        smoothYaw = Mathf.LerpAngle(smoothYaw, yaw, Smooth(rotationSmoothing));
+        smoothPitch = Mathf.Lerp(smoothPitch, pitch, Smooth(rotationSmoothing));
+        smoothFocus = Vector3.Lerp(smoothFocus, target.position + targetOffset,
+                                   Smooth(followSmoothing));
 
-        // Pull the camera in if a wall is between it and the player
-        float finalDistance = distance;
+        Quaternion rotation = Quaternion.Euler(smoothPitch, smoothYaw, 0f);
         Vector3 backDir = rotation * Vector3.back;
-        if (Physics.SphereCast(focus, collisionRadius, backDir, out RaycastHit hit, distance, obstacleMask,
-                               QueryTriggerInteraction.Ignore) && !hit.transform.IsChildOf(target))
+
+        // Move in quickly near walls, move out gently
+        float wantedDistance = GetFreeDistance(smoothFocus, backDir);
+        float speed = wantedDistance < currentDistance ? 30f : zoomSmoothing;
+        currentDistance = Mathf.Lerp(currentDistance, wantedDistance, Smooth(speed));
+
+        transform.SetPositionAndRotation(
+            smoothFocus + backDir * currentDistance, rotation);
+    }
+
+    // Same smoothness at any frame rate
+    float Smooth(float speed)
+    {
+        return 1f - Mathf.Exp(-speed * Time.deltaTime);
+    }
+
+    // Find the nearest wall, ignoring the player
+    float GetFreeDistance(Vector3 focus, Vector3 backDir)
+    {
+        int count = Physics.SphereCastNonAlloc(
+            focus, collisionRadius, backDir, hits, distance,
+            obstacleMask, QueryTriggerInteraction.Ignore);
+
+        float nearest = distance;
+
+        for (int i = 0; i < count; i++)
         {
-            finalDistance = Mathf.Max(hit.distance, 0.5f);
+            if (hits[i].transform.IsChildOf(target) || hits[i].distance <= 0f)
+                continue;
+
+            nearest = Mathf.Min(nearest, Mathf.Max(hits[i].distance - 0.1f, 0.5f));
         }
 
-        Vector3 desiredPos = focus + backDir * finalDistance;
-        transform.position = Vector3.Lerp(transform.position, desiredPos, followSmoothing * Time.deltaTime);
-        transform.rotation = rotation;
+        return nearest;
     }
 
     void LockCursor(bool locked)

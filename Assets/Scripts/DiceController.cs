@@ -17,20 +17,19 @@ public class DiceController : MonoBehaviour
 
     private bool isRolling = false;
 
-    private void OnMouseDown()
+    public void StartRolling()
+{
+    if (isRolling)
+        return;
+
+    if (diceRigidbody == null || movementInputUI == null || boardManager == null)
     {
-        Debug.Log("Dice was clicked!");
-        if (isRolling)
-            return;
-
-        if (diceRigidbody == null || movementInputUI == null || boardManager == null)
-        {
-            Debug.LogError("DiceController references are missing!");
-            return;
-        }
-
-        StartCoroutine(RollDice());
+        Debug.LogError("DiceController references are missing!");
+        return;
     }
+
+    StartCoroutine(RollDice());
+}
 
     private IEnumerator RollDice()
     {

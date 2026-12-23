@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -31,33 +30,45 @@ public class RPSBoardManager : MonoBehaviour
     private bool roundActive;
     private bool moveInProgress;
 
-    void Start()
-{
-    UpdateUI();
-
-    BoardCell startingCell = null;
-
-    foreach (BoardCell cell in cells)
+    // Turn the screen texts on or off.
+    private void ShowHud(bool show)
     {
-        if (cell != null &&
-            cell.column == 0 &&
-            cell.row == 0)
+        if (scoreText != null) scoreText.gameObject.SetActive(show);
+        if (rollsText != null) rollsText.gameObject.SetActive(show);
+        if (resultText != null) resultText.gameObject.SetActive(show);
+    }
+
+    private void HideHud()
+    {
+        ShowHud(false);
+    }
+
+    void Start()
+    {
+        UpdateUI();
+        ShowHud(false); // hidden until the player presses E
+
+        BoardCell startingCell = null;
+
+        foreach (BoardCell cell in cells)
         {
-            startingCell = cell;
-            break;
+            if (cell != null && cell.column == 0 && cell.row == 0)
+            {
+                startingCell = cell;
+                break;
+            }
+        }
+
+        if (symbolCube != null && startingCell != null)
+        {
+            symbolCube.SetStartingCell(startingCell);
+            Debug.Log("Cube starting cell assigned!");
+        }
+        else
+        {
+            Debug.LogError("Starting cell or Symbol Cube is missing!");
         }
     }
-
-    if (symbolCube != null && startingCell != null)
-    {
-        symbolCube.SetStartingCell(startingCell);
-        Debug.Log("Cube starting cell assigned!");
-    }
-    else
-    {
-        Debug.LogError("Starting cell or Symbol Cube is missing!");
-    }
-}
 
     // Check whether the player is allowed to roll.
     public bool CanRollDice()
@@ -84,11 +95,12 @@ public class RPSBoardManager : MonoBehaviour
         stepsRemaining = diceResult;
         rollsUsed++;
         roundActive = true;
+        ShowHud(true);
 
         if (resultText != null)
         {
             resultText.text =
-                "Rolled " + diceResult +
+                "Result: Rolled " + diceResult +
                 ". Enter " + diceResult + " movements!";
         }
 
@@ -104,6 +116,9 @@ public class RPSBoardManager : MonoBehaviour
             moveInProgress)
             return false;
 
+        // Set this before moving, so the finish callback can clear it.
+        moveInProgress = true;
+
         bool started = symbolCube.MoveOneCell(
             direction,
             cells,
@@ -111,16 +126,15 @@ public class RPSBoardManager : MonoBehaviour
         );
 
         if (started)
-        {
-            moveInProgress = true;
             return true;
-        }
+
+        moveInProgress = false;
 
         // Reaching the board edge ends this attempt.
-        if (resultText != null)
-            resultText.text = "Board edge! Checking your current tile.";
-
         FinishRound();
+
+        if (resultText != null)
+            resultText.text += " (Board edge)";
 
         return false;
     }
@@ -137,8 +151,7 @@ public class RPSBoardManager : MonoBehaviour
         }
         else if (resultText != null)
         {
-            resultText.text =
-                "Steps remaining: " + stepsRemaining;
+            resultText.text = "Result: Steps remaining: " + stepsRemaining;
         }
 
         UpdateUI();
@@ -170,32 +183,26 @@ public class RPSBoardManager : MonoBehaviour
 
         RPSSymbol cubeSymbol = symbolCube.GetBackSymbol();
         RPSSymbol cellSymbol = symbolCube.CurrentCell.symbol;
+        string result;
 
         if (Beats(cubeSymbol, cellSymbol))
         {
             score++;
-
-            if (resultText != null)
-            {
-                resultText.text =
-                    cubeSymbol + " beats " + cellSymbol +
-                    "! You earned 1 point.";
-            }
+            result = "WIN! " + cubeSymbol + " beats " + cellSymbol;
         }
         else if (cubeSymbol == cellSymbol)
         {
-            if (resultText != null)
-                resultText.text = "Tie! No point.";
+            result = "TIE! Both are " + cubeSymbol;
         }
         else
         {
-            if (resultText != null)
-            {
-                resultText.text =
-                    cellSymbol + " beats " + cubeSymbol +
-                    ". No point.";
-            }
+            result = "LOSE! " + cellSymbol + " beats " + cubeSymbol;
         }
+
+        if (resultText != null)
+            resultText.text = "Result: " + result;
+
+        Debug.Log("Cube back: " + cubeSymbol + ", Cell: " + cellSymbol);
 
         if (score >= pointsToGetKey)
         {
@@ -206,6 +213,7 @@ public class RPSBoardManager : MonoBehaviour
                 GameManager.Instance.GiveKey();
 
             UpdateUI();
+            Invoke(nameof(HideHud), 3f); // close the texts after 3 seconds
             return;
         }
 
@@ -215,20 +223,14 @@ public class RPSBoardManager : MonoBehaviour
     private bool Beats(RPSSymbol first, RPSSymbol second)
     {
         return
-            (first == RPSSymbol.Paper &&
-             second == RPSSymbol.Rock) ||
-
-            (first == RPSSymbol.Rock &&
-             second == RPSSymbol.Scissors) ||
-
-            (first == RPSSymbol.Scissors &&
-             second == RPSSymbol.Paper);
+            (first == RPSSymbol.Paper && second == RPSSymbol.Rock) ||
+            (first == RPSSymbol.Rock && second == RPSSymbol.Scissors) ||
+            (first == RPSSymbol.Scissors && second == RPSSymbol.Paper);
     }
 
     private void CheckAttempts()
     {
-        if (rollsUsed >= maximumRolls &&
-            score < pointsToGetKey)
+        if (rollsUsed >= maximumRolls && score < pointsToGetKey)
         {
             if (resultText != null)
                 resultText.text += " No attempts remaining!";
@@ -241,16 +243,10 @@ public class RPSBoardManager : MonoBehaviour
     private void UpdateUI()
     {
         if (scoreText != null)
-        {
-            scoreText.text =
-                "Score: " + score + "/" + pointsToGetKey;
-        }
+            scoreText.text = "Score: " + score + "/" + pointsToGetKey;
 
         if (rollsText != null)
-        {
-            rollsText.text =
-                "Rolls: " + rollsUsed + "/" + maximumRolls;
-        }
+            rollsText.text = "Rolls: " + rollsUsed + "/" + maximumRolls;
     }
 
     public void ResetBoardGame()
@@ -262,6 +258,8 @@ public class RPSBoardManager : MonoBehaviour
         roundActive = false;
         moveInProgress = false;
 
+        CancelInvoke(nameof(HideHud));
+        ShowHud(false);
         UpdateUI();
     }
 }

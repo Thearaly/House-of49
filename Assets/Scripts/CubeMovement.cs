@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections;
 using UnityEngine;
@@ -10,8 +9,8 @@ public class CubeMovement : MonoBehaviour
     public int row;
 
     [Header("Starting face symbols")]
-    public RPSSymbol frontSymbol = RPSSymbol.Rock;
-    public RPSSymbol backSymbol = RPSSymbol.Paper;
+    public RPSSymbol frontSymbol = RPSSymbol.Rock;     // faces the player
+    public RPSSymbol backSymbol = RPSSymbol.Paper;     // touches the board
     public RPSSymbol leftSymbol = RPSSymbol.Scissors;
     public RPSSymbol rightSymbol = RPSSymbol.Rock;
     public RPSSymbol topSymbol = RPSSymbol.Paper;
@@ -28,20 +27,18 @@ public class CubeMovement : MonoBehaviour
     public bool MoveOneCell(
         Vector2Int direction,
         BoardCell[] cells,
-        Action onComplete = null
-    )
+        Action onComplete = null)
     {
         if (IsMoving) return false;
 
         int nextColumn = column + direction.x;
-        int nextRow = row + direction.y;
+        int nextRow = row - direction.y;
 
         if (nextColumn < 0 || nextColumn > 6 ||
             nextRow < 0 || nextRow > 6)
             return false;
 
         BoardCell destination = FindCell(nextColumn, nextRow, cells);
-
         if (destination == null) return false;
 
         StartCoroutine(RollToCell(direction, destination, onComplete));
@@ -51,46 +48,29 @@ public class CubeMovement : MonoBehaviour
     IEnumerator RollToCell(
         Vector2Int direction,
         BoardCell destination,
-        Action onComplete
-    )
+        Action onComplete)
     {
         IsMoving = true;
 
-        Vector3 moveDirection = new Vector3(
-            direction.x,
-            direction.y,
-            0f
-        ).normalized;
-
+        Vector3 moveDirection = new Vector3(direction.x, direction.y, 0f).normalized;
         Vector3 startPosition = transform.position;
 
-       float currentCellSize = direction.x != 0
-    ? horizontalCellSize
-    : verticalCellSize;
+        float currentCellSize = direction.x != 0
+            ? horizontalCellSize
+            : verticalCellSize;
 
-        Vector3 pivot = startPosition +
-    moveDirection * (currentCellSize / 2f);
-
-        Vector3 axis = Vector3.Cross(
-            moveDirection,
-            Vector3.forward
-        ).normalized;
-
+        Vector3 pivot = startPosition + moveDirection * (currentCellSize / 2f);
+        Vector3 axis = Vector3.Cross(moveDirection, Vector3.forward).normalized;
         Quaternion startRotation = transform.rotation;
         float elapsed = 0f;
 
         while (elapsed < cellMoveDuration)
         {
             elapsed += Time.deltaTime;
-
-            float angle = 90f * Mathf.Clamp01(
-                elapsed / cellMoveDuration
-            );
+            float angle = 90f * Mathf.Clamp01(elapsed / cellMoveDuration);
 
             transform.position = pivot +
-                Quaternion.AngleAxis(angle, axis) *
-                (startPosition - pivot);
-
+                Quaternion.AngleAxis(angle, axis) * (startPosition - pivot);
             transform.rotation =
                 Quaternion.AngleAxis(angle, axis) * startRotation;
 
@@ -98,22 +78,16 @@ public class CubeMovement : MonoBehaviour
         }
 
         transform.position = destination.transform.position;
-
-        transform.rotation =
-            Quaternion.AngleAxis(90f, axis) * startRotation;
+        transform.rotation = Quaternion.AngleAxis(90f, axis) * startRotation;
 
         column = destination.column;
         row = destination.row;
         CurrentCell = destination;
 
         RollFaceLabels(direction);
-
         IsMoving = false;
 
-        if (onComplete != null)
-        {
-            onComplete();
-        }
+        onComplete?.Invoke();
     }
 
     BoardCell FindCell(int c, int r, BoardCell[] cells)
@@ -122,12 +96,8 @@ public class CubeMovement : MonoBehaviour
 
         foreach (BoardCell cell in cells)
         {
-            if (cell != null &&
-                cell.column == c &&
-                cell.row == r)
-            {
+            if (cell != null && cell.column == c && cell.row == r)
                 return cell;
-            }
         }
 
         return null;
@@ -142,28 +112,28 @@ public class CubeMovement : MonoBehaviour
         RPSSymbol oldLeft = leftSymbol;
         RPSSymbol oldRight = rightSymbol;
 
-        if (direction.x > 0)
+        if (direction.x > 0)        // D: top and bottom stay
         {
-            topSymbol = oldLeft;
-            bottomSymbol = oldRight;
-            leftSymbol = oldBottom;
-            rightSymbol = oldTop;
+            backSymbol = oldRight;
+            rightSymbol = oldFront;
+            frontSymbol = oldLeft;
+            leftSymbol = oldBack;
         }
-        else if (direction.x < 0)
+        else if (direction.x < 0)   // A: top and bottom stay
         {
-            topSymbol = oldRight;
-            bottomSymbol = oldLeft;
-            leftSymbol = oldTop;
-            rightSymbol = oldBottom;
+            backSymbol = oldLeft;
+            leftSymbol = oldFront;
+            frontSymbol = oldRight;
+            rightSymbol = oldBack;
         }
-        else if (direction.y > 0)
+        else if (direction.y > 0)   // W: left and right stay
         {
             topSymbol = oldFront;
             bottomSymbol = oldBack;
             frontSymbol = oldBottom;
             backSymbol = oldTop;
         }
-        else if (direction.y < 0)
+        else if (direction.y < 0)   // S: left and right stay
         {
             topSymbol = oldBack;
             bottomSymbol = oldFront;
