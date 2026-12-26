@@ -2,99 +2,107 @@
 
 ## 🎮 Game Overview
 
-**House of 49** is a 3D mystery exploration game developed using Unity. The player explores a mysterious house and searches for a hidden key before time runs out.
+**House of 49** is a 3D mystery exploration and puzzle game developed using Unity. Players explore a mysterious house, complete challenges before time runs out.
 
-The game focuses on exploration, player interaction, and finding the key.
+The game focuses on exploration, problem-solving, puzzle-solving.
 
 ## 📖 Story
 
-The player enters a mysterious house called House of 49. Inside the house, a hidden key is waiting to be discovered.
+The player enters a mysterious house known as **House of 49**. Inside the house, three challenges.
 
-The player must explore the environment and find the key before time runs out.
+To escape, the player must explore the house room, complete different missions to complete 3 three keys before the countdown timer reaches zero.
 
 ## 🎯 Game Objectives
 
-- Explore the mysterious house.
-- Search for the hidden key.
-- Interact with objects in the environment.
-- Find the key before the countdown timer reaches zero.
+- Explore the mysterious House of 49.
+- Discover and complete different missions.
+- Solve puzzles and challenges.
+- Complete the objectives before time runs out.
 
 ## 🕹️ Gameplay
 
-1. Click **Play** to start the game.
+1. Click **Play** from the Main Menu to start the game.
 2. Explore the mysterious house.
-3. Search different areas of the house.
-4. Find the hidden key.
-5. Complete the objective before time runs out.
+3. find and play of different missions and challenges to earn keys.
+4. Complete the game before the 5 min countdown timer.
 
 ## 🎮 Controls
 
 | Key | Action |
 |---|---|
-| W | Move Forward |
-| A | Move Left |
-| S | Move Backward |
-| D | Move Right |
-| Mouse | Look Around |
-| E | Interact / Pick Up Key |
+| W and up arrow | Move Forward |
+| A and left arrow | Move Left |
+| S and down arrow | Move Backward |
+| D and right arrow | Move Right |
+| E | for roll dice & input |
 
-## ✨ Features
+## ✨ Game Features
 
-- 3D house environment
-- First-person player exploration
-- Automatic interior doors
-- Key collection system
-- Player interaction system
-- Countdown timer
-- Main Menu
-- Instruction Panel
-- Win and Lose panels
+- 3D mysterious house environment.
+- First-person player exploration.
+- Player movement and camera-follow system.
+- Automatic interior door system.
+- Object interaction system.
+- Countdown timer.
+- Mission and puzzle challenges.
+- Main Menu.
+- Game Instructions Panel.
+- Win and Lose screens.
+
+## 🧩 Missions and Challenges
+
+The game is designed around different missions that challenge the player's problem-solving skills.
+
+Planned missions include:
+
+- **Rock Paper Scissors:** A puzzle challenge involving Rock, Paper, and Scissors.
+- **Find the Correct Code:** Discover the correct code to complete a challenge.
+- **Memory Puzzle:** Test the player's memory by remembering and matching information.
+
+Completing missions allows the player to progress toward collecting the required keys.
 
 ## 🛠️ Technologies Used
 
-- Unity
-- C#
-- Visual Studio
-- Git and GitHub
+- **Unity:** Version 6000.3.8f1
+- **C#:** Game development and gameplay logic.
+- **Visual Studio Code:** Code editing.
+- **GitHub:** Source code hosting and project collaboration.
+- **GitHub Desktop:** Git repository management.
+
+## 🎨 Assets and Resources
+
+The following assets and resources are used in the project:
+
+- **Mini Chibi:** Used for player character design.
+- **Response for Student:** Imported Unity asset package.
+- 
 
 ## 👥 Team Contributions
 
 | Team Member | Responsibility |
 |---|---|
-| Kong Theara | Design Game Objects |
-| Dan ThidaMorokat | Player Interaction and Camera Follow |
-| Lang MingYang | Game UI Design and Logic |
+| Kong Theara | Game Environment and Object Design and design rock paper scissor mission |
+| Dan ThidaMorokat | Player Interaction and Camera Follow and design find the correct code mission |
+| Lang MingYang | Game UI Design and design memory puzzle mission |
 
-## 🏁 Game Objective
 
-The player must explore House of 49 and find the hidden key before the countdown timer reaches zero.
+## 📤 Project Submission
 
-## 📌 Project Status
+**GitHub Repository:**  
+https://github.com/Thearaly/House-of49.git
 
-The game is currently under development. The key collection and exploration mechanics are being implemented. Additional features may be added in future updates.
+**Gameplay Video:**  
+https://youtu.be/uu_9z74M9fk
+
+**Build / Compilation Link:**  
+[]
 
 ---
-Future Improvement
--add some scene to represent the mission to play
--complete Rock paper scissor game
--complete the UI win lose screen
--game instruction high and show
--for final project progression
 
-Technologies Use
--Unity (version 6000.3.8f1)
--Git and Github
--gitHub desktop
--VS code
+## 🙏 Thank You!
 
-Asset Import link
--mini chibi (for player object design)
--response for student (package import)
+Thank you for your interest in **House of 49**!
 
--Submission: https://github.com/Thearaly/House-of49.git
--compile link: 
--video youtube link: https://youtu.be/uu_9z74M9fk
+We hope you enjoy exploring the mysterious house, solving challenges, and discovering its secrets.
 
-Thank you for playing **House of 49**!
-
-
+**Can you complete all the missions before time runs out?**
