@@ -953,7 +953,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -340, y: -250}
+  m_AnchoredPosition: {x: 400, y: -300}
   m_SizeDelta: {x: 220, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &833038259
@@ -1189,7 +1189,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 300}
+  m_AnchoredPosition: {x: 0, y: 400}
   m_SizeDelta: {x: 600, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &965457054
@@ -1239,8 +1239,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1645,7 +1645,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 240}
+  m_AnchoredPosition: {x: 0, y: 300}
   m_SizeDelta: {x: 900, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1782704685
@@ -1668,11 +1668,15 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n- Explore the House of 49 and find the Rock Paper \n  Scissors board.\n-
-    Roll the dice to determine your movement steps.\n- Use W, A, S, D to move and
-    rotate the symbol cube.\n- Win RPS rounds to earn 3 points and obtain the key.\n-
-    Use the key to unlock the entrance door and escape.\n- You have only 5 minutes!\n-
-    If the timer reaches zero before you escape, you lose.\n\nGOOD LUCK!"
+  m_text: "Explore the House of 49 and complete 3 missions \r\nto get 3 keys.\r\n\r\nMISSION
+    1: Code Box\r\n- Solve the puzzle on the board to find the 4-digit code.\r\n-
+    Press E at the box and enter the code.\r\n\r\nMISSION 2: Memory Cards\r\n- Press
+    E at the card table.\r\n- Use the Arrow keys to choose and Enter to open.\r\n-
+    Match all 4 pairs.\r\n\r\nMISSION 3: Rock Paper Scissors\r\n- Press E to roll
+    the dice.\r\n- Use W, A, S, D to move and rotate the symbol cube.\r\n- Win RPS
+    rounds to earn 3 points.\r\n\r\nESCAPE\r\n- Collect all 3 keys, unlock the entrance
+    door and escape.\r\n- You have only 5 minutes!\r\n- If the timer reaches zero
+    before you escape, you lose.\r\n\r\nGOOD LUCK!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1699,8 +1703,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 27
+  m_fontSizeBase: 27
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
