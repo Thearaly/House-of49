@@ -10,6 +10,7 @@ public enum RPSSymbol
 
 public class RPSBoardManager : MonoBehaviour
 {
+    private void ReleaseCamera() { CameraFollow.ViewOverride = null; }
     [Header("Board")]
     public BoardCell[] cells = new BoardCell[49];
     public CubeMovement symbolCube;
@@ -22,6 +23,9 @@ public class RPSBoardManager : MonoBehaviour
     public TMP_Text scoreText;
     public TMP_Text rollsText;
     public TMP_Text resultText;
+
+    [Header("Camera")]
+    public Transform cameraView;
 
     private int score;
     private int rollsUsed;
@@ -97,6 +101,9 @@ public class RPSBoardManager : MonoBehaviour
         roundActive = true;
         ShowHud(true);
 
+        CancelInvoke(nameof(ReleaseCamera));
+        CameraFollow.ViewOverride = cameraView;
+
         if (resultText != null)
         {
             resultText.text =
@@ -154,6 +161,7 @@ public class RPSBoardManager : MonoBehaviour
             resultText.text = "Result: Steps remaining: " + stepsRemaining;
         }
 
+        Invoke(nameof(ReleaseCamera), 2.5f);
         UpdateUI();
     }
 

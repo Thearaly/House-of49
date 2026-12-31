@@ -4825,6 +4825,7 @@ MonoBehaviour:
   collisionRadius: 0.3
   collisionInSpeed: 20
   collisionOutDelay: 0.3
+  viewBlendTime: 0.8
 --- !u!1 &331585871
 GameObject:
   m_ObjectHideFlags: 0
@@ -8127,6 +8128,37 @@ MonoBehaviour:
   column: 0
   row: 5
   symbol: 0
+--- !u!1 &520503169
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 520503170}
+  m_Layer: 0
+  m_Name: BoardView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &520503170
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520503169}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.05215461, y: -0.012857828, z: 0.0027085084, w: 0.9985526}
+  m_LocalPosition: {x: -4.3902416, y: 5.3019495, z: 32.84224}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &531417743
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10872,11 +10904,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 852056635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -78, y: 175}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 175}
   m_SizeDelta: {x: 300, y: 60}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &665181125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12599,11 +12631,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 852056635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -78, y: 100.99998}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 100.99998}
   m_SizeDelta: {x: 500, y: 70}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &796653818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17404,6 +17436,7 @@ MonoBehaviour:
   scoreText: {fileID: 1258709827}
   rollsText: {fileID: 665181125}
   resultText: {fileID: 796653818}
+  cameraView: {fileID: 520503170}
 --- !u!114 &1169397219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18514,11 +18547,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 852056635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -78, y: 142}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 142}
   m_SizeDelta: {x: 300, y: 60}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1258709827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22185,8 +22218,8 @@ MonoBehaviour:
   lockedMessage: The door is locked. Collect all the keys!
   unlockedMessage: The door is unlocked!
   messageTime: 2.5
-  pressKToGetKey: 1
-  showDebug: 1
+  pressKToGetKey: 0
+  showDebug: 0
 --- !u!1001 &1452101123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33777,3 +33810,4 @@ SceneRoots:
   - {fileID: 1402489205}
   - {fileID: 2053566095}
   - {fileID: 561651426}
+  - {fileID: 520503170}
