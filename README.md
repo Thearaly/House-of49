@@ -81,9 +81,9 @@ The following assets and resources are used in the project:
 
 | Team Member | Responsibility |
 |---|---|
-| Kong Theara | Game Environment and Object Design and design rock paper scissor mission |
+| Kong Theara | Game Environment and Object Design and design rock paper scissor mission and design memory puzzle mission |
 | Dan ThidaMorokat | Player Interaction and Camera Follow and design find the correct code mission |
-| Lang MingYang | Game UI Design and design memory puzzle mission |
+| Lang MingYang | Game UI Design and instruction game and win lose design |
 
 
 ## 📤 Project Submission
@@ -92,12 +92,17 @@ The following assets and resources are used in the project:
 https://github.com/Thearaly/House-of49.git
 
 **Gameplay Video:**  
-https://youtu.be/uu_9z74M9fk
+https://youtu.be/bbt3X4xYpD8?si=P32OpNKueHhZTZV7
 
-**Build / Compilation Link:**  
-[]
+**Build file name**  
+[HouseOf49_Build.zip]
 
 ---
+
+# How to run the game on your pc
+**First:** Download the zip (HouseOf49_Build.zip)  
+**Second:** Extract the zip file
+**Third:** Open on the newly extracted folder and then double-click **Horror House.exe** (the 652 KB file).
 
 ## 🙏 Thank You!
 
