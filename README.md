@@ -100,9 +100,9 @@ https://youtu.be/bbt3X4xYpD8?si=P32OpNKueHhZTZV7
 ---
 
 # How to run the game on your pc
-**First:** Download the zip (HouseOf49_Build.zip)  
-**Second:** Extract the zip file
-**Third:** Open on the newly extracted folder and then double-click **Horror House.exe** (the 652 KB file).
+**First:** Download the zip (HouseOf49_Build.zip).  
+**Second:** Extract the zip file.
+**Third:** Open on the newly extracted folder and then double-click **Horror House.exe**.
 
 ## 🙏 Thank You!
 
